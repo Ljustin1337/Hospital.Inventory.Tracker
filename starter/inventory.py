@@ -60,9 +60,9 @@ print("Prior Changes:")
 print(f" glove_m: qty={glove_m.quantity}, low={glove_m.is_low_stock()}")
 print(f" glove_m: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
 
-glove_m.quantity= 6
+glove_m.quantity= 2
 
-print("Changed glove(m) to 8:")
+print("Changed glove(m) to 2:")
 print(f" glove_m: qty={glove_m.quantity}, low={glove_m.is_low_stock()}")
 print(f" glove_m: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
 
@@ -75,22 +75,74 @@ print(f" glove_m: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
         # TODO: return True or False. Your stakeholder didn't say what
         # "low" means, so decide, and write down the assumption in
         # REFLECTION.md's "Assumptions" section.
-pass
+
 
 
 def read_batch_file(filepath):
-    """
-    Read the batch file at `filepath` and return a list of its lines
-    (strings), unchanged. Deciding whether a line is usable happens in
-    validate_line(), not here. Use this docstring as the model for the
-    ones you write below: what the function does, what it takes, and what
-    it returns.
-    """
-    # TODO: implement
-    pass
+    with open(filepath, "r", encoding="utf-8") as file:
+        return file.readlines()
+
+filepath = "/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt"
+lines = read_batch_file(filepath)
+    
+
+print("Type:", type(lines), "| Total lines:", len(lines))
+print("First line repr:", str(lines[0]))
+print("Last line repr:", str(lines[-1]))
+
+    
+"""Read the batch file at `filepath` and return a list of its lines
+        (strings), unchanged. Deciding whether a line is usable happens in
+        validate_line(), not here. Use this docstring as the model for the
+            ones you write below: what the function does, what it takes, and what
+        it returns. """
+            # TODO: implement
+    
+
+    
 
 
 def validate_line(line):
+
+    cleared = line.strip()
+    if not cleared:
+        return False
+
+    meds = [med.strip() for med in cleared.split(",")]
+    command = meds[0]
+
+    if command == "ADD":
+        if len(meds) != 4 or not meds[1] or not meds[3]:
+                return False
+        try:
+            qty = int(meds[2])
+        except ValueError:
+            return False
+            
+        if qty <= 0:
+            return False
+        
+
+
+"""
+sample_test =["ADDD,Blood Pressure Cuffs,5,Equipment", 
+                  "ADD,Nitrile Exam Gloves (M),48,PPE",
+            "ADD,Nitrile Exam Gloves (L),15,PPE", "ADddD,Surgical Face Masks,9,PPE","ADD,Gauze Pads 4x4,55,Wound Care",
+            "ADD,Adhesive Bandages,25,Wound Care"]
+for sample in sample_test:
+    print(f"{repr(sample)} >>> {validate_line(sample)}")
+"""
+
+
+
+    
+    
+        
+
+    
+
+    
+
     """TODO: write your own docstring. What makes an ADD, REMOVE, or
     SEARCH line valid? What do you return for a valid line, and what for
     an invalid one?"""
@@ -131,7 +183,7 @@ def print_summary(items):
 
 
 # TODO: point this at the data file for the scenario you chose.
-lines = read_batch_file("data/____________.txt")
+lines = read_batch_file("/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt")
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
