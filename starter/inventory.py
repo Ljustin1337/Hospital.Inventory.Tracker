@@ -135,11 +135,15 @@ def validate_line(line):
             return False
 
         return True
-"""
+
     elif command == "SEARCH":
         if len(meds) != 2 or not meds[1]:
-            return False
-"""        
+            return False   
+        return True
+    
+    return False
+            
+
 
 
 
@@ -147,7 +151,9 @@ def validate_line(line):
 sample_test =["ADDD,Blood Pressure Cuffs,5,Equipment", 
                   "ADD,Nitrile Exam Gloves (M),48,PPE",
             "ADD,Nitrile Exam Gloves (L),15,PPE", "ADddD,Surgical Face Masks,9,PPE","ADD,Gauze Pads 4x4,55,Wound Care",
-            "ADD,Adhesive Bandages,25,Wound Care","REMdOVE,Nitrile Exam Gloves (M),9","REMOVE,Disposable Gowns,4","REMOVE,Elastic Bandages,4"]
+            "ADD,Adhesive Bandages,25,Wound Care","REMdOVE,Nitrile Exam Gloves (M),9","REMOVE,Disposable Gowns,4","REMOVE,Elastic Bandages,4",    "ADD,Aspirin,50,Pharmacy",
+    "REMOVE,Aspirin,five",
+    "SEARCH,Aspirin",]
 for sample in sample_test:
     print(f"{repr(sample)} >>> {validate_line(sample)}")
 
