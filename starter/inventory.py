@@ -79,6 +79,13 @@ print(f" glove_m: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
 
 
 def read_batch_file(filepath):
+    """Read the batch file at `filepath` and return a list of its lines
+    (strings), unchanged. Deciding whether a line is usable happens in
+    validate_line(), not here. Use this docstring as the model for the
+    ones you write below: what the function does, what it takes, and what
+    it returns. 
+    """
+    
     with open(filepath, "r", encoding="utf-8") as file:
         return file.readlines()
 
@@ -86,23 +93,21 @@ filepath = "/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/s
 lines = read_batch_file(filepath)
     
 
-print("Type:", type(lines), "| Total lines:", len(lines))
-print("First line repr:", str(lines[0]))
-print("Last line repr:", str(lines[-1]))
 
     
-"""Read the batch file at `filepath` and return a list of its lines
-        (strings), unchanged. Deciding whether a line is usable happens in
-        validate_line(), not here. Use this docstring as the model for the
-            ones you write below: what the function does, what it takes, and what
-        it returns. """
-            # TODO: implement
+        
     
 
     
 
 
 def validate_line(line):
+    """Validate a transaction line, returning True if valid or False otherwise. 
+    ADD has 4 comma-separated values: the command, a non-empty item, a positive integer quantity, and a non-empty category. 
+    REMOVE has 3 values: the command, a non-empty item name, and a positive integer quantity. 
+    SEARCH has 2 values: the command and a non-empty search target. 
+    Any line that doesn't meet these criteria returns False. 
+    """
 
     cleared = line.strip()
     if not cleared:
@@ -148,29 +153,9 @@ def validate_line(line):
 
 
 
-sample_test =["ADDD,Blood Pressure Cuffs,5,Equipment", 
-                  "ADD,Nitrile Exam Gloves (M),48,PPE",
-            "ADD,Nitrile Exam Gloves (L),15,PPE", "ADddD,Surgical Face Masks,9,PPE","ADD,Gauze Pads 4x4,55,Wound Care",
-            "ADD,Adhesive Bandages,25,Wound Care","REMdOVE,Nitrile Exam Gloves (M),9","REMOVE,Disposable Gowns,4","REMOVE,Elastic Bandages,4",    "ADD,Aspirin,50,Pharmacy",
-    "REMOVE,Aspirin,five",
-    "SEARCH,Aspirin",]
-for sample in sample_test:
-    print(f"{repr(sample)} >>> {validate_line(sample)}")
 
 
-
-
-    
-    
-        
-
-    
-
-    
-
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
+ 
     # TODO: implement. One choice worth making on purpose: a quantity can
     # be present but not a number ("five"). Wrap int(quantity) in a
     # try/except ValueError. That asks Python "did this work?" instead
