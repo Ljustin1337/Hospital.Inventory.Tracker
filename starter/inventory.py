@@ -11,9 +11,7 @@ Before your final push you'll rename this folder to analysis/.
 """
 import json
 
-
 class MedSupply:
-   
     """
     Medical supply tracked for community health clinic operations.
 
@@ -30,7 +28,6 @@ class MedSupply:
       quantities, extra fields in rows, and impossible removals rather than
       silently changing counts.
     """
-
 
     def __init__(self, name, quantity, category, min_stock=10, is_active=True):
         self.name = name
@@ -64,9 +61,8 @@ glove_m.quantity= 2
 
 print("Changed glove(m) to 2:")
 print(f" glove_m: qty={glove_m.quantity}, low={glove_m.is_low_stock()}")
-print(f" glove_m: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
+print(f" glove_l: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
 
-    
 """
     This method returns true if the stock ever hits the min stock
     so these items will stand out when restocking comes around
@@ -75,8 +71,6 @@ print(f" glove_m: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
         # TODO: return True or False. Your stakeholder didn't say what
         # "low" means, so decide, and write down the assumption in
         # REFLECTION.md's "Assumptions" section.
-
-
 
 def read_batch_file(filepath):
     """Read the batch file at `filepath` and return a list of its lines
@@ -91,15 +85,6 @@ def read_batch_file(filepath):
 
 filepath = "/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt"
 lines = read_batch_file(filepath)
-    
-
-
-    
-        
-    
-
-    
-
 
 def validate_line(line):
     """Validate a transaction line, returning True if valid or False otherwise. 
@@ -149,22 +134,70 @@ def validate_line(line):
     return False
             
 
-
-
-
-
-
-
  
     # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
+    # be present but not a number ("five"). 
+    # Wrap int(quantity) in a
     # try/except ValueError. That asks Python "did this work?" instead
     # of trying to predict every way it could fail.
-    pass
+    
 
 
 def process_transactions(lines):
-    """TODO: write your own docstring."""
+    """AFTER WRITE WHAT IS THIS DOING."""
+    inventory = {}
+    
+    for line_number, line in enumerate(lines, start=1):
+        if not validate_line(line):
+            print(f"Skipped Row {line_number}: Invalid >>> {line.strip()!r}")
+            continue
+
+        parts = [part.strip() for part in line.split(",")]
+        command = parts[0]
+
+        if command == "ADD":
+            _, item_name, qty_str, category = parts
+            qty = int(qty_str)
+            if item_name in inventory:
+                inventory[item_name].quantity += qty
+            else:
+                inventory[item_name] = MedSupply(item_name, qty, category)
+
+        elif command == "REMOVE":
+            _, item_name, qty_str = parts
+            qty = int(qty_str)
+            if item_name not in inventory:
+                print(f"Skipped Row {line_number}: Item not available for REMOVE >>> {item_name}")
+                continue
+            item = inventory[item_name] 
+            if item.quantity < qty:
+                print(f"Skipped Row {line_number}: Insufficient stock to reduce {qty} "
+                      f"of {item_name} (have {item.quantity})")
+                continue
+            item.quantity -= qty
+
+        elif command == "SEARCH":
+            _, item_name = parts
+            _ = inventory.get(item_name)
+    return inventory
+
+
+        
+
+
+
+
+
+
+
+            
+
+
+            
+
+
+
+     
     # TODO: implement. Loop over the lines, apply each valid one to your
     # collection of items, and print a specific message for each line
     # you skip. Return the collection at the end. The full inventory
