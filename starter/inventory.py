@@ -144,7 +144,9 @@ def validate_line(line):
 
 
 def process_transactions(lines):
-    """AFTER WRITE WHAT IS THIS DOING."""
+    """Process raw inventory log lines and apply valid updates to MedSupply objects.
+    Takes a list of transaction lines. Prints a reason for each invalid line then returns a dictionary that maps out item name to their updated object.
+    """
     inventory = {}
     
     for line_number, line in enumerate(lines, start=1):
@@ -180,20 +182,6 @@ def process_transactions(lines):
             _, item_name = parts
             _ = inventory.get(item_name)
     return inventory
-
-
-        
-
-
-
-
-
-
-
-            
-
-
-            
 
 
 
