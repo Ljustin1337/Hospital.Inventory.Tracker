@@ -170,35 +170,45 @@ def process_transactions(lines):
 
 def find_item(inventory, name):
     """Returns the supply object to the matching name or None if not found"""
-    return inventory.get(name)
-invetory = process_transactions(lines)
-    
+    return inventory.get(name)    
 
+def export_to_json(items_by_name, filepath="inventory.json"):
+    """Write tracked MedSupply objects to a JSON file and return the file path.
 
+    Take a dictionary mapping item names to MedSupply objects, convert each
+    item into a plain dictionary, and write the results to filepath.
+    Return the file path.
+    """
 
-  
-pass
-
-
-def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
-    pass
-
+    records = [
+        {"name" : item.name,
+        "quantity" : item.quantity,
+        "category" : item.category,
+        "min_stock" : item.min_stock,
+        }
+        for item in items_by_name.values()
+    ]
+    with open(filepath, "w", encoding="utf-8") as file:
+        json.dump(records, file, indent=2)
+    return filepath    
 
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
-    pass
+    """Print all tracked objects and a second list of items that need to be replenished."""  
+    print("Inventory List")
+    for item in items.values():
+        print(f"- {item.name} ({item.category}): (Stock: {item.quantity})")
+
+    print("\nLow Stock Items")
+    for item in items.values():
+        if item.is_low_stock():
+            print(f"- {item.name}: (Stock: {item.quantity} (minium_qty: {item.min_stock})")
 
 
 # TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt")
-"""
-items = process_transactions(lines)
-print_summary(items)
-export_to_json(items)
 
-"""
+inventory = process_transactions(lines)
+print_summary(inventory)
+export_to_json(inventory)
+
+
