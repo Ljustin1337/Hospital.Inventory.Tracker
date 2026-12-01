@@ -44,7 +44,7 @@ def read_batch_file(filepath):
     with open(filepath, "r", encoding="utf-8") as file:
         return file.readlines()
 
-filepath = "/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt"
+filepath = "Hospital.Inventory.Tracker/analysis/healthcare_transactions.txt"
 lines = read_batch_file(filepath)
 
 def validate_line(line):
@@ -179,8 +179,7 @@ def export_to_json(items_by_name, filepath="inventory.json"):
 
     Take a dictionary mapping item names to MedSupply objects, convert each
     item into a plain dictionary, and write the results to filepath.
-    Return the file path.
-    """
+    Return the file path."""
 
     records = [
         {"name" : item.name,
