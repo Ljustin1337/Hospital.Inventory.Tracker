@@ -1,14 +1,15 @@
 """
-Command-line inventory tracker -- you choose the scenario.
+Command line inventory tracker for community health clinic operations.
 
-See ../PROJECT_OVERVIEW.md to pick your stakeholder and data file. Design your own
-class for one inventory item, based on what *your* stakeholder needs.
-There's no single right set of attributes, and that's on purpose.
+Reads raw transaction lines from `healthcare_transactions.txt` and applies valid `ADD` and `REMOVE` updates to `MedSupply` objects
+while running `SEARCH` lookups through `find_item`. Invalid rows and impossible removals are skipped with printed reasons, summaries 
+are printed, and tracked inventory items are written to `inventory.json`.
 
 Run it from your repo's top folder (not from inside this folder):
     python3 starter/inventory.py
 Before your final push you'll rename this folder to analysis/.
 """
+
 import json
 
 class MedSupply:
@@ -19,12 +20,12 @@ class MedSupply:
     log entries so invalid lines cannot alter inventory counts.
 
     Operational Expectations:
-    - Category Stock Transparency: Tracks on-hand and low-stock quantities, using thresholds by supply category (such as PPE, Wound Care, Medication, and Equipment).
+    - Category Stock Transparency: Tracks on-hand and low-stock quantities, using a single threshhold of 10 for all category such as PPE, Wound Care, Medication, and Equipment.
     - Data Integrity: Flags misspelled commands, missing or non-numeric quantities, extra fields in rows, and impossible removals rather than silently changing counts.
     """
 
     def __init__(self, name, quantity, category, min_stock=10):
-        """Set up a new supply item with a starting count, status and catergory. While setting the minimn stock of 10 is set to active unless said otherwise. """
+        """Set up a new supply item with a starting count, status and category. While setting the minimun stock of 10 is unless said otherwise. """
 
         self.name = name
         self.quantity = quantity
@@ -32,15 +33,14 @@ class MedSupply:
         self.min_stock = min_stock
     
     def is_low_stock(self):
-        """This method returns true if the stock ever hits the min stock so these items will stand out when restocking comes around and returns false of stock is above 
-        the needed threshold. """
-
+        """Returns True if the quantity is less than or equal to min_stock else returns False. (default = 10) """
         return self.quantity<= self.min_stock
 
 def read_batch_file(filepath):
-    """Read the batch file at filepath and return a list of its lines (strings), unchanged. Deciding whether a line is usable happens in validate_line(), not here. 
-    Use this docstring as the model for the ones you write below: what the function does, what it takes, and what it returns. """
+    """Open filepath in read-only UTF-8 mode and return all lines as a list of strings.
 
+    Takes a file path string and returns the raw lines unchanged so validation and parsing happen in separate functions.
+    """
     with open(filepath, "r", encoding="utf-8") as file:
         return file.readlines()
 
@@ -94,10 +94,10 @@ def validate_line(line):
         return True
     
     return False
-            
+        
 
 def invalid_input(line):
-    """Aquires the malformed data and returns the reson for failing.
+    """Acquires the malformed data and returns the reason for failing.
 
     Uses a command lookup to check for ADD, SEARCH, and REMOVE. Depending on the error type the failure it returns the reson for failure
     (blank line, unknown command, wrong number, empty slot, or positive whole number)
@@ -118,11 +118,13 @@ def invalid_input(line):
         return "Empty slot"
     return "value must be a positive whole number"
 
-def process_transactions(lines):
-    """Process raw inventory log lines and apply valid updates to MedSupply objects.
 
-    Takes a list of transaction lines. Prints a reason for each invalid line then returns 
-    a dictionary that maps out item name to their updated object."""
+def process_transactions(lines):
+    """""Process raw inventory lines and apply valid updates to MedSupply objects.
+
+    Takes a list of strings, prints skipped-line reasons, search results, and category warnings, and returns a dictionary mapping
+    each item name to its updated MedSupply object.
+    """
     inventory = {}
     
     for line_number, line in enumerate(lines, start=1):
@@ -169,7 +171,7 @@ def process_transactions(lines):
 
 
 def find_item(inventory, name):
-    """Returns the supply object to the matching name or None if not found"""
+    """Look up name as a key in inventory and return its object, or None if not found."""   
     return inventory.get(name)    
 
 def export_to_json(items_by_name, filepath="inventory.json"):
@@ -203,12 +205,8 @@ def print_summary(items):
         if item.is_low_stock():
             print(f"- {item.name}: (Stock: {item.quantity} (minium_qty: {item.min_stock})")
 
-
-# TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt")
 
 inventory = process_transactions(lines)
 print_summary(inventory)
 export_to_json(inventory)
-
-
