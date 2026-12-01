@@ -15,71 +15,32 @@ class MedSupply:
     """
     Medical supply tracked for community health clinic operations.
 
-    Supports Priya in preventing mid-appointment stockouts of critical items
-    and surfacing low-stock items within each supply category. Also flags
-    malformed transaction log entries so invalid lines cannot alter inventory
-    counts.
+    Supports Priya in preventing mid-appointment stockouts of critical items and surfacing low-stock items within each supply category. Also flags malformed transaction 
+    log entries so invalid lines cannot alter inventory counts.
 
     Operational Expectations:
-    - Category Stock Transparency: Tracks on-hand and low-stock quantities,
-      using thresholds by supply category (such as PPE, Wound Care, Medication,
-      and Equipment).
-    - Data Integrity: Flags misspelled commands, missing or non-numeric
-      quantities, extra fields in rows, and impossible removals rather than
-      silently changing counts.
+    - Category Stock Transparency: Tracks on-hand and low-stock quantities, using thresholds by supply category (such as PPE, Wound Care, Medication, and Equipment).
+    - Data Integrity: Flags misspelled commands, missing or non-numeric quantities, extra fields in rows, and impossible removals rather than silently changing counts.
     """
 
-    def __init__(self, name, quantity, category, min_stock=10, is_active=True):
+    def __init__(self, name, quantity, category, min_stock=10):
+        """Set up a new supply item with a starting count, status and catergory. While setting the minimn stock of 10 is set to active unless said otherwise. """
+
         self.name = name
         self.quantity = quantity
         self.category = category
         self.min_stock = min_stock
-        self.is_active = is_active
     
-    """
-    Set up a new supply item with a starting count, 
-    status and catergory. While setting the minimn stock of 10
-    is set to active unless said otherwise.
-    """
-        # TODO: add your own parameters (self, plus each attribute you're
-        # tracking) and store each one as self.whatever = whatever.
-      
-    min_stock = 10
-
     def is_low_stock(self):
-        return self.quantity <= self.min_stock
-  
-glove_m= MedSupply("Nitrile Exam Gloves (M)",48, "PPE")
+        """This method returns true if the stock ever hits the min stock so these items will stand out when restocking comes around and returns false of stock is above 
+        the needed threshold. """
 
-glove_l= MedSupply("Nitrile Exam Gloves (L)",15, "PPE")
-
-print("Prior Changes:")
-print(f" glove_m: qty={glove_m.quantity}, low={glove_m.is_low_stock()}")
-print(f" glove_m: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
-
-glove_m.quantity= 2
-
-print("Changed glove(m) to 2:")
-print(f" glove_m: qty={glove_m.quantity}, low={glove_m.is_low_stock()}")
-print(f" glove_l: qty={glove_l.quantity}, low={glove_l.is_low_stock()}")
-
-"""
-    This method returns true if the stock ever hits the min stock
-    so these items will stand out when restocking comes around
-    and returns false of stock is above the needed threshold. 
-"""
-        # TODO: return True or False. Your stakeholder didn't say what
-        # "low" means, so decide, and write down the assumption in
-        # REFLECTION.md's "Assumptions" section.
+        return self.quantity<= self.min_stock
 
 def read_batch_file(filepath):
-    """Read the batch file at `filepath` and return a list of its lines
-    (strings), unchanged. Deciding whether a line is usable happens in
-    validate_line(), not here. Use this docstring as the model for the
-    ones you write below: what the function does, what it takes, and what
-    it returns. 
-    """
-    
+    """Read the batch file at filepath and return a list of its lines (strings), unchanged. Deciding whether a line is usable happens in validate_line(), not here. 
+    Use this docstring as the model for the ones you write below: what the function does, what it takes, and what it returns. """
+
     with open(filepath, "r", encoding="utf-8") as file:
         return file.readlines()
 
@@ -88,6 +49,7 @@ lines = read_batch_file(filepath)
 
 def validate_line(line):
     """Validate a transaction line, returning True if valid or False otherwise. 
+    
     ADD has 4 comma-separated values: the command, a non-empty item, a positive integer quantity, and a non-empty category. 
     REMOVE has 3 values: the command, a non-empty item name, and a positive integer quantity. 
     SEARCH has 2 values: the command and a non-empty search target. 
@@ -134,24 +96,38 @@ def validate_line(line):
     return False
             
 
- 
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). 
-    # Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
-    
+def invalid_input(line):
+    """Aquires the malformed data and returns the reson for failing.
 
+    Uses a command lookup to check for ADD, SEARCH, and REMOVE. Depending on the error type the failure it returns the reson for failure
+    (blank line, unknown command, wrong number, empty slot, or positive whole number)
+    """
+    
+    if not line.strip():
+        return "blank line"
+    
+    parts = [part.strip() for part in line.split(",")]
+    expected = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}
+    command = parts[0]
+
+    if command not in expected:
+        return "Unknown Command"
+    if len(parts) != expected[command]:
+        return "wrong number of fields"
+    if "" in parts:
+        return "Empty slot"
+    return "value must be a positive whole number"
 
 def process_transactions(lines):
     """Process raw inventory log lines and apply valid updates to MedSupply objects.
-    Takes a list of transaction lines. Prints a reason for each invalid line then returns a dictionary that maps out item name to their updated object.
-    """
+
+    Takes a list of transaction lines. Prints a reason for each invalid line then returns 
+    a dictionary that maps out item name to their updated object."""
     inventory = {}
     
     for line_number, line in enumerate(lines, start=1):
         if not validate_line(line):
-            print(f"Skipped Row {line_number}: Invalid >>> {line.strip()!r}")
+            print(f"Skipped Row {line_number}: {invalid_input(line)} >>> {line.strip()!r}")
             continue
 
         parts = [part.strip() for part in line.split(",")]
@@ -161,7 +137,11 @@ def process_transactions(lines):
             _, item_name, qty_str, category = parts
             qty = int(qty_str)
             if item_name in inventory:
-                inventory[item_name].quantity += qty
+                item = inventory[item_name]
+                if category != item.category:
+                    print(f"Warning Row {line_number}: category {category!r} conflicting "
+                          f"with {item.category!r} for {item_name}: Keeping the original")
+                item.quantity += qty
             else:
                 inventory[item_name] = MedSupply(item_name, qty, category)
 
@@ -180,23 +160,24 @@ def process_transactions(lines):
 
         elif command == "SEARCH":
             _, item_name = parts
-            _ = inventory.get(item_name)
+            item = find_item(inventory, item_name)
+            if item is None:
+                print(f"Row {line_number}: SEARCH not found >>> {item_name}")
+            else:
+                print(f"Row {line_number}: SEARCH found {item_name} (qty {item.quantity})")
     return inventory
 
 
-
-     
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
-    pass
+def find_item(inventory, name):
+    """Returns the supply object to the matching name or None if not found"""
+    return inventory.get(name)
+invetory = process_transactions(lines)
+    
 
 
-def find_item(items, name):
-    """TODO: write your own docstring."""
-    # TODO: implement
-    pass
+
+  
+pass
 
 
 def export_to_json(items, filepath="inventory.json"):
@@ -215,6 +196,9 @@ def print_summary(items):
 
 # TODO: point this at the data file for the scenario you chose.
 lines = read_batch_file("/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt")
+"""
 items = process_transactions(lines)
 print_summary(items)
 export_to_json(items)
+
+"""
