@@ -98,8 +98,7 @@ def invalid_input(line):
     """Acquires the malformed data and returns the reason for failing.
 
     Uses a command lookup to check for ADD, SEARCH, and REMOVE. Depending on the error type the failure it returns the reson for failure
-    (blank line, unknown command, wrong number, empty slot, or positive whole number)
-    """
+    (blank line, unknown command, wrong number, empty slot, or positive whole number)"""
     
     if not line.strip():
         return "blank line"
@@ -118,10 +117,11 @@ def invalid_input(line):
 
 
 def process_transactions(lines):
-    """""Process raw inventory lines and apply valid updates to MedSupply objects.
+    """Process raw inventory lines and apply valid updates to MedSupply objects.
 
-    Takes a list of strings, prints skipped-line reasons, search results, and category warnings, and returns a dictionary mapping
-    each item name to its updated MedSupply object.
+    Takes a list of strings, prints skipped-line reasons, search results, and 
+    category warnings, and returns a dictionary mapping each item name to its 
+    updated MedSupply object.
     """
     inventory = {}
     

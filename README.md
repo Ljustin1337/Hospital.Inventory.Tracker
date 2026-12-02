@@ -1,86 +1,31 @@
-# Programming Fundamentals Project: Inventory Tracker
+# Health Clinic Inventory Tracker 
 
-**Replace this README before submitting your final project with:**
 
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
+- **Title and one-line summary:**  Command-line inventory tracker for community health clinic operations
+
+- **Business scenario:** Priya is dealing with inventory issues and mid-appointment supply shortages. She needs a reliable report of what items are being used, as well as a system to catch malformed log lines so bad data entries never get recorded and disrupt care when the clinic is at its busiest.
+
+- **What it does:** The script reads the clinic's daily inventory transaction logs and organizes each item into a structured supply profile (`MedSupply`). Before any updates are made to the inventory list, an automatic check verifies that each `ADD`, `REMOVE`, and `SEARCH` command is formatted correctly with valid, positive quantities. Any invalid line is skipped with a printed reason to protect data integrity. Once the script processes all valid transactions, it prints a full summary of available stock along with a separate list of items that need to be replenished. Finally, the updated inventory is exported to `inventory.json` for use by the clinic.
+
+- **Findings:** Running the script on `healthcare_transactions.txt` produces an updated inventory count for each item and flags 24 skipped rows that failed verification. These rejections include wrong field counts, empty slots, non-numeric quantities, and impossible removals due to insufficient quantity. Using the default threshold of 10, only two supplies need to be restocked: Blood Pressure Cuffs (0) and Elastic Bandages (1).
+
+- **Key decisions:** The class attributes selected were `name`, `quantity`, `category`, and `min_stock=10` to capture everything needed to track each supply and its quantity without unnecessary complexity. My main assumption is keeping the default threshold at 10 until we can establish category baselines. For lookups, `find_item` uses a dictionary keyed by item name. This gives an `O(1)` average time complexity to return the matching `MedSupply` object instead of scanning the whole list.
+
+- **How to run it:** python3 starter/inventory.py 
+  - Ensure you're in "Hospital.Inventory.Tracker" before running 
+
+
+
 - **Reflection:** 2-3 bullets on what you learned and what you'd improve,
+  - For the next update of this we should update the low stock items into a unique low stock per category. 
+-
+-
   linking to `analysis/REFLECTION.md`.
 
 Write it for an employer who has never seen this assignment.
 
 ---
 
-## Setup
-
-### 1. Start in a new folder
-
-Work in a folder that is **not** inside an existing git repo. Check with:
-
-```bash
-git status
-```
-
-You want to see `fatal: not a git repository`. If you see a branch name
-instead, `cd` somewhere else first, such as a new `marcy-projects` folder.
-
-### 2. Use the template, not Fork
-
-On this repo's GitHub page, click **"Use this template" → "Create a new
-repository."** Don't click **Fork**: a fork stays linked to Marcy's repo,
-and this project is yours. Name it something like `inventory-tracker` and
-keep it **public**.
-
-### 3. Clone your new repo
-
-From **your** new repo's page (not the template), copy the HTTPS URL from
-the green **Code** button:
-
-```bash
-git clone <the URL you copied>
-cd <your-repo-name>
-```
-
-### 4. Check `.gitignore`
-
-Your repo already has a `.gitignore`. Confirm it has these lines, or create
-the file with them if it's missing:
-
-```
-.DS_Store
-.vscode/
-__pycache__/
-*.pyc
-.venv/
-venv/
-```
-
-- `.DS_Store`: Mac folder files that have nothing to do with your project.
-- `.vscode/`: your personal VS Code settings.
-- `__pycache__/` and `*.pyc`: files Python generates when it runs your
-  code.
-- `.venv/` and `venv/`: a Python virtual environment, if you make one to
-  install pandas for Above & Beyond.
-
-Don't ignore `inventory.json`. It's your script's output, and it's part of
-your project.
-
-### 5. Put your name on the LICENSE
-
-`LICENSE` is the MIT License, which lets others reuse your code with
-credit. Open it and replace `[YOUR NAME]` with your name, then commit:
-
-```bash
-git add LICENSE
-git commit -m "add my name to LICENSE"
-```
 
 ## The project
 
