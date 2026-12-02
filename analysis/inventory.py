@@ -44,8 +44,6 @@ def read_batch_file(filepath):
     with open(filepath, "r", encoding="utf-8") as file:
         return file.readlines()
 
-filepath = "Hospital.Inventory.Tracker/analysis/healthcare_transactions.txt"
-lines = read_batch_file(filepath)
 
 def validate_line(line):
     """Validate a transaction line, returning True if valid or False otherwise. 
@@ -204,7 +202,8 @@ def print_summary(items):
         if item.is_low_stock():
             print(f"- {item.name}: (Stock: {item.quantity} (minium_qty: {item.min_stock})")
 
-lines = read_batch_file("/Users/jlee333/Desktop/Python Project 1/Hospital.Inventory.Tracker/starter/healthcare_transactions.txt")
+lines = read_batch_file("data/healthcare_transactions.txt")
+
 
 inventory = process_transactions(lines)
 print_summary(inventory)
