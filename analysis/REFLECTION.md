@@ -57,28 +57,17 @@ The inventory is stored in a Python dictionary (`inventory`) keyed by item name,
 
 ## One real AI prompt, checked
 
-> **Instructions (delete before your final push):** paste one prompt you
-> actually used with an AI during this sprint, word for word, in the box
-> below. Then fill in the four lines under it:
->
-> - **Technique:** which technique(s) it uses (Task / Context / Evidence /
->   Output, one-shot, XML tags, plan mode, tests and edge cases), and
->   where each one shows up in the prompt.
-> - **What came back:** the AI's answer, trimmed but not reworded.
-> - **How I checked it:** one concrete check you ran yourself: a case you
->   worked by hand, a test you wrote, or re-running your code on your
->   data file.
-> - **What the check showed:** was the answer right, partly right, or
->   wrong? What did you keep, change or throw out?
->
-> Didn't use AI? Write the prompt you would have used, label it "not
-> sent", and run the same check on your own code instead.
+
 
 ```text
-(paste your prompt here)
+"Don't update any of my code. What are some ways I can make it more efficient?" [pasted full analysis/inventory.py]
 ```
 
-- **Technique:** _TODO_
-- **What came back:** _TODO_
-- **How I checked it:** _TODO_
-- **What the check showed:** _TODO_
+
+- **Technique:** **Task | Evidence | Output Constraint** The Task is `"What are some ways I can make it more efficient?"`, the Evidence is pasting my full `inventory.py` script so the AI reviewed my actual code instead of guessing, and the Output Constraint is `"Don't update any of my code"` so it only gave feedback without rewriting my file.
+- **What came back:**  
+  1. **Stop parsing valid lines twice.** `validate_line()` strips the line, splits it on commas, and converts the quantity with `int()`—then `process_transactions()` immediately splits and converts the exact same line all over again. [...]
+  2. **Avoid re-parsing invalid lines and recreating `expected`.** When a row fails `validate_line()`, `invalid_input()` splits the line a second time and rebuilds `expected = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}` on every call. [...]
+  3. **Eliminate duplicate dictionary lookups in `ADD` and `REMOVE`.** Checking `if item_name in inventory:` (or `not in`) and then immediately doing `item = inventory[item_name]` hashes the key twice. [...]
+- **How I checked it:**  I walked through `validate_line()` and `process_transactions()` in `analysis/inventory.py` line by line to confirm whether each valid row was actually being stripped, split, and converted with `int()` twice, and I re-ran `python3 analysis/inventory.py` on `data/healthcare_transactions.txt` to check the real runtime.
+- **What the check showed:** The answer was right. My script does parse valid lines twice and reads the file with `readlines()`. It already runs instantly and meets every requirement, so I **kept my code as is** to avoid new bugs right before my final push. Suggestions for a future updates.
