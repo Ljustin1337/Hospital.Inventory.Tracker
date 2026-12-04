@@ -34,7 +34,7 @@ class MedSupply:
     
     def is_low_stock(self):
         """Returns True if the quantity is less than or equal to min_stock else returns False. (default = 10) """
-        return self.quantity<= self.min_stock
+        return self.quantity <= self.min_stock
 
 def read_batch_file(filepath):
     """Open filepath in read-only UTF-8 mode and return all lines as a list of strings.
@@ -101,7 +101,7 @@ def invalid_input(line):
     (blank line, unknown command, wrong number, empty slot, or positive whole number)"""
     
     if not line.strip():
-        return "blank line"
+        return "Blank Line"
     
     parts = [part.strip() for part in line.split(",")]
     expected = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}
@@ -110,10 +110,10 @@ def invalid_input(line):
     if command not in expected:
         return "Unknown Command"
     if len(parts) != expected[command]:
-        return "wrong number of fields"
+        return "Wrong Number of Fields"
     if "" in parts:
         return "Empty slot"
-    return "value must be a positive whole number"
+    return "Value Must be a Positive Whole Number"
 
 
 def process_transactions(lines):

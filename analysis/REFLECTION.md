@@ -9,12 +9,7 @@
 
 ## Assumptions (Question, Assumption, Risk)
 
-> **Instructions (delete before your final push):** list at least 2
-> things your stakeholder didn't say that your code still had to decide,
-> such as what counts as "low stock." For each one, fill in:
-> **Question:** what wasn't specified? **Assumption:** what did you
-> decide? **Risk:** what goes wrong if the assumption is wrong, and how
-> would you check it?
+
 
 1. Assumption 1
    - **Question:**  Because ADD transactions include a category while REMOVE and SEARCH commands do not, how should the system handle an ADD line that specifies a different category for an existing item, or a REMOVE/SEARCH command referencing an item that has not been added yet?
@@ -27,16 +22,24 @@
 
 ## The 3+ edge cases you found and handled
 
-> **Instructions (delete before your final push):** for each one, give
-> the exact line from your data file, what was wrong with it, and what
-> your code does about it. Say whether it skips the line or fixes it. See
-> `data/SOURCE.md` for the full list of edge-case types. You need at
-> least 3 different types.
 
-1. Line 283
-2. _TODO_
-3. _TODO_
 
+1. **Blank line (Row 25)**
+   - **Exact line:** `""` (empty line)
+   - **What was wrong:** The row was left empty.
+   - **What my code does:** My `validate_line()` strips the white spaces and sees the empty string to return `False`. Then `invalid_input` returns `"Blank Line"` My code skips the line then prints `Skipped Row 25: Blank Line >>> ''`.
+2. **Removing a Non-Existent Item (Row 221)**
+   - **Exact line:** `REMOVE,Nonexistent Item Nobody Ever Added,3`
+   - **What was wrong:** The line passes format validation, but it tries to remove an item that was never added to the inventory.
+   - **What my code does:** The line passes `validate_line()` since it matches a valid `REMOVE` format. However, in `process_transactions()`, the `if item_name not in inventory:` check catches it, **skips** the line, and prints `Skipped Row 221: Item not available for REMOVE >>> Nonexistent Item Nobody Ever Added`.
+3. **Lowercase Command (Row 283)**
+   - **Exact line:** `add,Surgical Face Masks,5,PPE`
+   - **What was wrong:** `add` isn't a valid command because commands must be uppercase (`ADD`, `REMOVE`, or `SEARCH`).
+   - **What my code does:** In `validate_line()`, `add` doesn't match any valid command, so the function returns `False`. Then `invalid_input()` checks `if command not in expected:` and returns `"Unknown Command"`. My code skips the line and prints `Skipped Row 283: Unknown Command >>> 'add,Surgical Face Masks,5,PPE'`.
+4. **Non-numeric quantity (Row 155)**
+   - **Exact line:** `ADD,Medical Tape,N/A,Wound Care`
+   - **What was wrong:** The quantity field show `N/A` instead of a number.
+   - **What my code does:** `validate_line()` catches the ValueError with `int()` and retruns false so the code keeps running. Then `invalid_input()` returns `"Value Must be a Positive Whole Number"`.
 ## Function scope
 
 > **Instructions (delete before your final push):** in your own words,

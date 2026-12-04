@@ -18,7 +18,7 @@
 
 - **Reflection:** 2-3 bullets on what you learned and what you'd improve,
   - For the next update of this we should update the low stock items into a unique low stock per category. 
--
+  - Having the print results being sorted accordingly 
 -
   linking to `analysis/REFLECTION.md`.
 
