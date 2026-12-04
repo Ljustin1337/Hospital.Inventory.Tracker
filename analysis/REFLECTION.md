@@ -51,15 +51,9 @@ The inventory is stored in a Python dictionary (`inventory`) keyed by item name,
 
 ## AI-assisted edge-case discovery
 
-> **Instructions (delete before your final push):** your data file has
-> more edge cases than the 3 you need, and real business data has
-> problems nobody planted on purpose. In 1-2 sentences each: what prompt
-> would you give an AI assistant to help you think of more kinds of bad
-> or unexpected input than you found by hand? How would you check its
-> suggestions before trusting them? Name a specific check, not "I'd be
-> careful."
+**Prompt I would use:** "My script expects lines formatted as ADD,item,qty,category, REMOVE,item,qty, or SEARCH,item. Brainstorm 10 realistic malformed or unexpected input lines, beyond blank lines and bad numbers, that could break a clinic inventory parser, and flag any assumptions you're unsure about." 
 
-_TODO_
+**How I would check its suggestions:** I would write down the result I expect for each suggested line. Then I would pass the lines into `validate_line()` and `process_transactions()` and compare the printed skip reasons and final inventory counts against my expectations. A line my code already rejects is confirmed. A line that returns `True` or crashes the script is a real gap to fix.
 
 ## One real AI prompt, checked
 
