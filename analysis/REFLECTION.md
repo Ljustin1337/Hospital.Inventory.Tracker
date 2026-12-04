@@ -1,11 +1,6 @@
 # Written Reflection
 
-> **Instructions (delete before your final push):** this file has six
-> required sections. Fill each one in based on what you actually built,
-> not a generic textbook answer. Every block like this one, starting with
-> **Instructions (delete before your final push)**, is guidance from us.
-> **Delete each one, and every `_TODO_`, once you've written your
-> answer.** Keep the `##` headings and your own writing.
+
 
 ## Assumptions (Question, Assumption, Risk)
 

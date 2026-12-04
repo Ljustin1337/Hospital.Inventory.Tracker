@@ -11,11 +11,11 @@
 
 - **Key decisions:** The class attributes selected were `name`, `quantity`, `category`, and `min_stock=10` to capture everything needed to track each supply and its quantity without unnecessary complexity. My main assumption is keeping the default threshold at 10 until we can establish category baselines. For lookups, `find_item` uses a dictionary keyed by item name. This gives an `O(1)` average time complexity to return the matching `MedSupply` object instead of scanning the whole list.
 
-- **How to run it:** python3 starter/inventory.py 
+- **How to run it:** python3 analysis/inventory.py
   - Ensure you're in "Hospital.Inventory.Tracker" before running 
 
 
 
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
+- **Reflection:** 
   - For the next update of this we should update the low stock items into a unique low stock per category. 
-  - Having the print results being sorted accordingly 
+  - Sorting the printed inventory and low stock items by category.

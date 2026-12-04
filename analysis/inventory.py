@@ -6,8 +6,7 @@ while running `SEARCH` lookups through `find_item`. Invalid rows and impossible 
 are printed, and tracked inventory items are written to `inventory.json`.
 
 Run it from your repo's top folder (not from inside this folder):
-    python3 starter/inventory.py
-Before your final push you'll rename this folder to analysis/.
+    python3 analysis/inventory.py
 """
 
 import json
@@ -20,12 +19,12 @@ class MedSupply:
     log entries so invalid lines cannot alter inventory counts.
 
     Operational Expectations:
-    - Category Stock Transparency: Tracks on-hand and low-stock quantities, using a single threshhold of 10 for all category such as PPE, Wound Care, Medication, and Equipment.
+    - Category Stock Transparency: Tracks on-hand and low-stock quantities, using a single threshold of 10 for all categories such as PPE, Wound Care, Medication, and Equipment.
     - Data Integrity: Flags misspelled commands, missing or non-numeric quantities, extra fields in rows, and impossible removals rather than silently changing counts.
     """
 
     def __init__(self, name, quantity, category, min_stock=10):
-        """Set up a new supply item with a starting count, status and category. While setting the minimun stock of 10 is unless said otherwise. """
+        """Set up a new supply item with a starting count, status and category. While setting the minimum stock of 10 is unless said otherwise. """
 
         self.name = name
         self.quantity = quantity
@@ -97,7 +96,7 @@ def validate_line(line):
 def invalid_input(line):
     """Acquires the malformed data and returns the reason for failing.
 
-    Uses a command lookup to check for ADD, SEARCH, and REMOVE. Depending on the error type the failure it returns the reson for failure
+    Uses a command lookup to check for ADD, SEARCH, and REMOVE. Depending on the error type the failure it returns the reason for failure
     (blank line, unknown command, wrong number, empty slot, or positive whole number)"""
     
     if not line.strip():
