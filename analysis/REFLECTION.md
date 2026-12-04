@@ -41,13 +41,7 @@
    - **What was wrong:** The quantity field show `N/A` instead of a number.
    - **What my code does:** `validate_line()` catches the ValueError with `int()` and retruns false so the code keeps running. Then `invalid_input()` returns `"Value Must be a Positive Whole Number"`.
 ## Function scope
-
-> **Instructions (delete before your final push):** in your own words,
-> why doesn't a variable created inside one of your functions change a
-> variable with the same name somewhere else in the script? What would
-> break if every variable were visible everywhere?
-
-_TODO_
+Every time a function is called it runs in its own local scope. Any variables it creates are used and then discarded once the function ends. For example, the variable name parts is reused in both invalid_input() and process_transactions() but neither function ever overwrites the other. Even with the same name, Python treats them as two completely separate variables. Instead of sharing variables directly, functions pass data in through parameters and send results back with return. If every variable were visible everywhere, invalid_input() could overwrite parts while process_transactions() was still using it and cause bugs that become a much bigger issue in the long run.
 
 ## Search complexity: linear scan vs. dict lookup
 
