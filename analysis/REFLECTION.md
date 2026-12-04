@@ -45,15 +45,9 @@ Every time a function is called it runs in its own local scope. Any variables it
 
 ## Search complexity: linear scan vs. dict lookup
 
-> **Instructions (delete before your final push):** which data structure
-> holds your items (a list, a dict keyed by name, or something else)? How
-> does `find_item` look an item up by name? Label your `find_item`'s time
-> complexity: O(n) for a linear scan, or O(1) on average for a dict
-> lookup. Then explain, using your own code, what happens to
-> `find_item`'s runtime if the inventory grows from about 25 items to
-> 10,000.
+The inventory is stored in a Python dictionary (`inventory`) keyed by item name, mapping each name to its corresponding `MedSupply` object. Because each item name is unique, using a dictionary instead of a list lets us look up each item directly by its key. Inside `find_item()`, calling `inventory.get(name)` goes straight to the matching key and returns the `MedSupply` object, or returns `None` if it is not found so the script avoids a `KeyError` crash. It runs once per `SEARCH` line in the `process_transactions()` loop. This gives `find_item()` a time complexity of `O(1)` on average, because Python hashes the key and jumps directly to the item's memory slot instead of checking every item one by one. It is "on average" because a hash collision can occasionally slow a single lookup. Because the runtime does not depend on `n`, growing the inventory from 25 to 10,000 items still takes a single hash lookup per search. If those 10,000 items were stored in a list, `find_item()` would have to scan up to 10,000 items per search (`O(n)`).
 
-_TODO_
+
 
 ## AI-assisted edge-case discovery
 
