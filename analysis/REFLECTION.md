@@ -33,8 +33,8 @@
    - **What my code does:** In `validate_line()`, `add` doesn't match any valid command, so the function returns `False`. Then `invalid_input()` checks `if command not in expected:` and returns `"Unknown Command"`. My code skips the line and prints `Skipped Row 283: Unknown Command >>> 'add,Surgical Face Masks,5,PPE'`.
 4. **Non-numeric quantity (Row 155)**
    - **Exact line:** `ADD,Medical Tape,N/A,Wound Care`
-   - **What was wrong:** The quantity field show `N/A` instead of a number.
-   - **What my code does:** `validate_line()` catches the ValueError with `int()` and retruns false so the code keeps running. Then `invalid_input()` returns `"Value Must be a Positive Whole Number"`.
+   - **What was wrong:** The quantity field shows `N/A` instead of a number.
+   - **What my code does:** `validate_line()` catches the ValueError with `int()` and returns False so the code keeps running. Then `invalid_input()` returns `"Value Must be a Positive Whole Number"`.
 ## Function scope
 Every time a function is called it runs in its own local scope. Any variables it creates are used and then discarded once the function ends. For example, the variable name parts is reused in both invalid_input() and process_transactions() but neither function ever overwrites the other. Even with the same name, Python treats them as two completely separate variables. Instead of sharing variables directly, functions pass data in through parameters and send results back with return. If every variable were visible everywhere, invalid_input() could overwrite parts while process_transactions() was still using it and cause bugs that become a much bigger issue in the long run.
 
@@ -65,4 +65,4 @@ The inventory is stored in a Python dictionary (`inventory`) keyed by item name,
   2. **Avoid re-parsing invalid lines and recreating `expected`.** When a row fails `validate_line()`, `invalid_input()` splits the line a second time and rebuilds `expected = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}` on every call. [...]
   3. **Eliminate duplicate dictionary lookups in `ADD` and `REMOVE`.** Checking `if item_name in inventory:` (or `not in`) and then immediately doing `item = inventory[item_name]` hashes the key twice. [...]
 - **How I checked it:**  I walked through `validate_line()` and `process_transactions()` in `analysis/inventory.py` line by line to confirm whether each valid row was actually being stripped, split, and converted with `int()` twice, and I re-ran `python3 analysis/inventory.py` on `data/healthcare_transactions.txt` to check the real runtime.
-- **What the check showed:** The answer was right. My script does parse valid lines twice and reads the file with `readlines()`. It already runs instantly and meets every requirement, so I **kept my code as is** to avoid new bugs right before my final push. Suggestions for a future updates.
+- **What the check showed:** The answer was right. My script does parse valid lines twice and reads the file with `readlines()`. It already runs instantly and meets every requirement, so I kept my code as is to avoid new bugs right before my final push. Suggestions I have saved for a future update.
