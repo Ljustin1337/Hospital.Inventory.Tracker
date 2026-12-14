@@ -188,7 +188,7 @@ def print_summary(items):
     print("\nLow Stock Items")
     for item in items.values():
         if item.is_low_stock():
-            print(f"- {item.name}: (Stock: {item.quantity} (minium_qty: {item.min_stock})")
+            print(f"- {item.name}: (Stock: {item.quantity} (minimum qty: {item.min_stock})")
 
 lines = read_batch_file("data/healthcare_transactions.txt")
 
