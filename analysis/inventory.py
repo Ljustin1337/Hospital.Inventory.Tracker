@@ -1,14 +1,3 @@
-"""
-Command line inventory tracker for community health clinic operations.
-
-Reads raw transaction lines from `healthcare_transactions.txt` and applies valid `ADD` and `REMOVE` updates to `MedSupply` objects
-while running `SEARCH` lookups through `find_item`. Invalid rows and impossible removals are skipped with printed reasons, summaries 
-are printed, and tracked inventory items are written to `inventory.json`.
-
-Run it from your repo's top folder (not from inside this folder):
-    python3 analysis/inventory.py
-"""
-
 import json
 
 class MedSupply:
